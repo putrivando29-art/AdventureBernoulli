@@ -175,7 +175,7 @@ export const PAGE_5_DATA = {
     {
       soal: '9',
       harapanJawaban:
-        'Baris x = 0: 0,7⁰ = 1; 0,3¹ = 0,3; hasil 1 × 0,3 = 0,3. Baris x = 1: 0,7¹ = 0,7; 0,3⁰ = 1; hasil 0,7 × 1 = 0,7. Ya, hasilnya sama dengan P(X = 0) = 0,3 dan P(X = 1) = 0,7 di soal 7. Rumusnya adalah',
+        'Baris x = 0: 0,7⁰ = 1; 0,3¹ = 0,3; hasil 1 × 0,3 = 0,3. Baris x = 1: 0,7¹ = 0,7; 0,3⁰ = 1; hasil 0,7 × 1 = 0,7. Ya, hasilnya sama dengan P(X = 0) = 0,3 dan P(X = 1) = 0,7 di soal 7. Rumusnya adalah P(X = x) = pˣ × q¹⁻ˣ.',
     },
     {
       soal: '10',
