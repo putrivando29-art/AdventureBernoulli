@@ -752,3 +752,4 @@ kbd {
 
 .sens-field { margin: .2rem 0; }
 .sens-field input[type="range"] { width: 100%; padding: 0; border: 0; background: transparent; accent-color: var(--accent); min-height: 32px; }
+.lk-f-uraian::placeholder { color: #9a8a6a; font-style: italic; opacity: .8; }

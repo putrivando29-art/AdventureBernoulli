@@ -7,8 +7,8 @@ import { CONFIG } from "./config.js";
 import { escapeHtml } from "./ui.js";
 import { pdfText } from "./papan-rumus.js";
 
-export const HAL_W = 1242;
-export const HAL_H = 1756;
+export const HAL_W = 1240;
+export const HAL_H = 1754;
 export const JUMLAH_HAL = 5;
 export const SYARAT_TAHAP = 3; // petunjuk LKM: mainkan game minimal sampai tahap 3
 export const gambarHal = (n) => `assets/lkpd/hal-${n}.png`;
@@ -21,8 +21,8 @@ const GARIS_X = 166;
 export const LEBAR_KOTAK = [117, 1124]; // dipakai untuk memperbesar kotak saat diketuk di HP
 // Tabel soal 2
 const KOLOM = { p: [227, 484], q: [486, 744], Menang: [745, 931], Kalah: [933, 1120] };
-const BARIS_Y = 575;
-const BARIS_JARAK = 41.4;
+const BARIS_Y = 573;
+const BARIS_JARAK = 41.5;
 const BARIS_H = 39;
 
 /** Kotak uraian. g1 = letak garis tulis pertama, jarak = jarak antargaris, indent = geser baris pertama (nomor "1."). */
@@ -48,41 +48,42 @@ function selTabel() {
 function selSoal9() {
   const kol = { p: [203, 364, "pˣ"], q: [368, 529, "q¹⁻ˣ"] };
   const out = [];
-  [[0, 1199, 37], [1, 1239, 38]].forEach(([x, y, h]) => {
+  [[0, 1224, 38], [1, 1266, 37]].forEach(([x, y, h]) => {
     for (const [k, [x1, x2, nama]] of Object.entries(kol)) {
       out.push({ id: `s9_${k}${x}`, hal: 4, jenis: "sel", x: x1, y, w: x2 - x1, h, label: `Soal 9, x = ${x}: ${nama}` });
     }
   });
-  out.push({ id: "s9_rumus", hal: 4, jenis: "sel", kotak: true, x: 545, y: 1138, w: 338, h: 49, label: "Soal 9: rumus yang kamu tuliskan" });
+  out.push({ id: "s9_rumus", hal: 4, jenis: "sel", kotak: true, x: 545, y: 1189, w: 338, h: 29, label: "Soal 9: rumus yang kamu tuliskan" });
   return out;
 }
 
 /** Nilai tetap di dalam gambar (bukan isian): kolom keempat tabel soal 9 untuk x = 0 (q tahap 3) dan x = 1 (p tahap 3). */
 export const STATIS = [
-  { hal: 4, x: 535, y: 1199, w: 358, h: 37, teks: () => B().fmtP(100 - CONFIG.stages[2].p) },
-  { hal: 4, x: 535, y: 1239, w: 358, h: 38, teks: () => B().fmtP(CONFIG.stages[2].p) },
+  { hal: 4, x: 535, y: 1224, w: 358, h: 38, teks: () => B().fmtP(100 - CONFIG.stages[2].p) },
+  { hal: 4, x: 535, y: 1266, w: 358, h: 37, teks: () => B().fmtP(CONFIG.stages[2].p) },
 ];
 
 /** Semua isian, urut sesuai halaman. Titik-titik "..." diisi dengan huruf tebal (jenis "titik"). */
 export const BIDANG = [
-  { id: "nama", hal: 1, jenis: "identitas", x: 414, y: 514, w: 546, h: 34, label: "Nama", maks: 40 },
-  { id: "nim", hal: 1, jenis: "identitas", x: 414, y: 563, w: 546, h: 34, label: "NIM", maks: 20 },
-  { id: "kelas", hal: 1, jenis: "identitas", x: 414, y: 610, w: 546, h: 34, label: "Kelas", maks: 15 },
-  uraian("s1", 3, 247, 347, 295.5, 38, "Jawaban soal 1"),
+  { id: "nama", hal: 1, jenis: "identitas", x: 414, y: 513, w: 546, h: 34, label: "Nama", maks: 40 },
+  { id: "nim", hal: 1, jenis: "identitas", x: 414, y: 561, w: 546, h: 34, label: "NIM", maks: 20 },
+  { id: "kelas", hal: 1, jenis: "identitas", x: 414, y: 609, w: 546, h: 34, label: "Kelas", maks: 15 },
+  uraian("s1", 3, 245, 346, 294, 37.5, "Jawaban soal 1"),
   ...selTabel(),
-  uraian("s3", 3, 828, 927, 876.5, 36, "Jawaban soal 3"),
-  uraian("s4", 3, 1075, 1168, 1120.5, 34, "Jawaban soal 4"),
-  uraian("s5", 3, 1244, 1336, 1289.5, 34, "Jawaban soal 5"),
-  uraian("s6", 4, 166, 300, 214.5, 36.5, "Jawaban soal 6"),
-  { id: "s7_1", hal: 4, jenis: "titik", x: 549, y: 707, w: 168, h: 38, label: "Soal 7: P(X = 1)" },
-  { id: "s7_0", hal: 4, jenis: "titik", x: 549, y: 748, w: 168, h: 38, label: "Soal 7: P(X = 0)" },
-  { id: "s8_1", hal: 4, jenis: "titik", x: 238, y: 872, w: 114, h: 46, label: "Soal 8: P(X = 1)" },
-  { id: "s8_0", hal: 4, jenis: "titik", x: 451, y: 872, w: 661, h: 46, label: "Soal 8: P(X = 0)" },
+  uraian("s3", 3, 827, 925, 875.5, 36, "Jawaban soal 3"),
+  uraian("s4", 3, 1073, 1166, 1119, 34.5, "Jawaban soal 4"),
+  uraian("s5", 3, 1242, 1335, 1287.5, 35, "Jawaban soal 5"),
+  uraian("s5b", 3, 1411, 1527, 1467.5, 45, "Jawaban soal 5b"),
+  uraian("s6", 4, 164, 299, 212.5, 37, "Jawaban soal 6"),
+  { id: "s7_1", hal: 4, jenis: "titik", x: 549, y: 760, w: 168, h: 38, label: "Soal 7: P(X = 1)" },
+  { id: "s7_0", hal: 4, jenis: "titik", x: 549, y: 801, w: 168, h: 38, label: "Soal 7: P(X = 0)" },
+  { id: "s8_1", hal: 4, jenis: "titik", x: 238, y: 926, w: 114, h: 46, label: "Soal 8: P(X = 1)" },
+  { id: "s8_0", hal: 4, jenis: "titik", x: 451, y: 926, w: 661, h: 46, label: "Soal 8: P(X = 0)" },
   ...selSoal9(),
-  uraian("s9", 4, 1325, 1449, 1370.5, 32, "Jawaban soal 9"),
-  uraian("s10_1", 5, 525, 740, 581.5, 45.3, "Soal 10 nomor 1: apa itu percobaan Bernoulli", 24),
-  uraian("s10_2", 5, 735, 912, 762.5, 45.3, "Soal 10 nomor 2: apa itu distribusi Bernoulli", 24),
-  uraian("refleksi", 5, 984, 1278, 1040.5, 44.8, "Jawaban refleksi"),
+  uraian("s9", 4, 1352, 1475, 1397.5, 32, "Jawaban soal 9"),
+  uraian("s10_1", 5, 523, 738, 579.5, 45.3, "Soal 10 nomor 1: apa itu percobaan Bernoulli", 24),
+  uraian("s10_2", 5, 733, 910, 761.5, 45.3, "Soal 10 nomor 2: apa itu distribusi Bernoulli", 24),
+  uraian("refleksi", 5, 983, 1277, 1039.5, 44.6, "Jawaban refleksi"),
 ];
 
 /** Tulisan "[ Kirim LKM ]" dan "[ Unduh LKM (PDF) ]" di bawah halaman 5 dibuat bisa diketuk. */
@@ -142,7 +143,7 @@ export function bangunLembar(n, main) {
   const el = document.createElement("div");
   el.className = "lk-sheet";
   el.dataset.hal = n;
-  let html = `<img class="lk-sheet-img" src="${gambarHal(n)}" width="1656" height="2342" alt="LKM Distribusi Bernoulli halaman ${n}" draggable="false">`;
+  let html = `<img class="lk-sheet-img" src="${gambarHal(n)}" width="1653" height="2339" alt="LKM Distribusi Bernoulli halaman ${n}" draggable="false">`;
   if (n === 3) {
     CONFIG.stages.forEach((s, i) => {
       if (!dimainkan(main, i)) {
@@ -159,7 +160,7 @@ export function bangunLembar(n, main) {
     } else if (b.jenis === "titik") {
       html += `<input type="text" class="lk-f lk-f-titik${b.w < 100 ? " is-tengah" : ""}" data-f="${b.id}" maxlength="30" aria-label="${b.label}" autocomplete="off" spellcheck="false" style="${pct(b)}">`;
     } else if (b.jenis === "uraian") {
-      html += `<textarea class="lk-f lk-f-uraian" data-f="${b.id}" aria-label="${b.label}" spellcheck="false" style="${pct(b)};${gayaGaris(b)}"></textarea>`;
+      html += `<textarea class="lk-f lk-f-uraian" data-f="${b.id}" aria-label="${b.label}" placeholder="${b.label}" spellcheck="false" style="${pct(b)};${gayaGaris(b)}"></textarea>`;
     } else if (!main_ok) {
       if (b.jenis === "sel") html += `<span class="lk-f-strip" style="${pct(b)}" aria-hidden="true">-</span>`;
     } else if (b.jenis === "sel") {
@@ -218,6 +219,7 @@ export function ringkasan(main, isian) {
       ["Soal 3", v("s3")],
       ["Soal 4", v("s4")],
       ["Soal 5", v("s5")],
+      ["Soal 5b", v("s5b")],
       ["Soal 6", v("s6")],
       ["Soal 7", `P(X = 1) = ${v("s7_1")}; P(X = 0) = ${v("s7_0")}`],
       ["Soal 8", `P(X = 1) = ${v("s8_1")}; P(X = 0) = ${v("s8_0")}`],

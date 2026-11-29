@@ -5,6 +5,7 @@
   "description": "Game 3D hack and slash untuk belajar distribusi Bernoulli. Game tidak membutuhkan npm; file ini hanya untuk tes dan server lokal.",
   "scripts": {
     "start": "python3 -m http.server 8000",
-    "test": "node --test tests/bernoulli.test.js"
+    "test": "node --test tests/bernoulli.test.js",
+    "simulasi": "node scripts/simulasi-undian.mjs"
   }
 }

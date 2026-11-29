@@ -12,8 +12,10 @@ function isi() {
   const t3 = CONFIG.stages[2].p;
   return `
     <h3>1. Percobaan Bernoulli</h3>
-    <p>Satu kali percobaan yang hanya memiliki dua hasil, dengan peluang sukses yang tetap, disebut
-      <strong>percobaan Bernoulli</strong>. Hasil sukses diberi nilai <strong>X = 1</strong> dan hasil gagal diberi
+    <p>Satu kali percobaan yang hanya memiliki dua hasil, dengan peluang sukses p yang ditetapkan untuk percobaan
+      itu, disebut <strong>percobaan Bernoulli</strong>. Setiap tahap dalam game adalah satu percobaan Bernoulli
+      dengan nilai p-nya sendiri. Jika percobaan yang sama diulang beberapa kali, nilai p harus sama pada setiap
+      ulangan. Hasil sukses diberi nilai <strong>X = 1</strong> dan hasil gagal diberi
       nilai <strong>X = 0</strong>. Peluang sukses dinyatakan dengan <strong>p</strong> dan peluang gagal dengan
       <strong>q</strong>.</p>
     <p>Di Adventure Bernoulli, satu Serangan Penentu di satu tahap adalah satu percobaan Bernoulli: hasil menang
@@ -21,8 +23,11 @@ function isi() {
     <h4>Ciri yang kamu temukan di game</h4>
     <ul>
       <li>Hanya ada dua macam hasil: menang atau kalah.</li>
-      <li>Satu kali Serangan Penentu langsung menentukan hasil tahap itu.</li>
+      <li>Undian Serangan Penentu terjadi satu kali di akhir adegan dan langsung menentukan hasil tahap itu;
+        tombol yang ditekan selama adegan hanya animasi.</li>
       <li>Peluang menang tidak berubah selama tahap berlangsung.</li>
+      <li>Peluang menang besar tidak menjamin menang dalam satu percobaan; peluang menyatakan seberapa sering
+        menang jika percobaan yang sama diulang sangat banyak kali.</li>
       <li>Hasil satu tahap tidak memengaruhi peluang menang di tahap lain, karena setiap tahap adalah percobaan
         tersendiri.</li>
     </ul>

@@ -204,8 +204,8 @@ data dan aturan akses tidak berubah.
 |---|---|---|
 | 1. Sampul | Lembar Kerja Mahasiswa, "Adventure Bernoulli: Eksplorasi Distribusi Bernoulli", "Catatan Pertarungan di Kerajaan Swarnadwipa", kotak Identitas, ilustrasi Pengembara, Arca Durgaraksa, dan Resi Bayang, Universitas Sriwijaya · Kelompok 17 | **Nama**, **NIM**, **Kelas** di garis identitas |
 | 2. Tujuan dan petunjuk | Tujuan Pembelajaran (mengidentifikasi ciri percobaan Bernoulli; menemukan fungsi peluang distribusi Bernoulli; menjelaskan percobaan dan distribusi Bernoulli dengan bahasa sendiri), Petunjuk Pengerjaan LKM, Petunjuk Penggunaan Game | Tidak ada isian |
-| 3. Bagian A dan awal Bagian B | Soal 1 (hasil Serangan Penentu dan banyaknya), soal 2 (tabel 5 tahap: peluang menang, peluang kalah, centang Menang/Kalah; langkah 1: setelah selesai bermain, amati tabel rekap), soal 3 (cara menentukan peluang kalah), soal 4 (berapa kali Serangan Penentu dalam satu tahap), soal 5 (apakah peluang tahap 3 masih 0,7) | Kotak soal 1, 3, 4, 5; sel tabel soal 2 |
-| 4. Bagian B dan C | Soal 6 (pengaruh hasil tahap 1 pada tahap 2), Kotak Informasi 1 (percobaan Bernoulli, X = 1, X = 0, p, q), soal 7 (tabel tahap 3: P(X = 1) = ..., P(X = 0) = ...), soal 8 (P(X = 1) = ... dan P(X = 0) = ... dengan p dan q), soal 9 (tabel x, pˣ, q¹⁻ˣ, kolom terakhir; lalu pertanyaan cara mengoperasikan) | Kotak soal 6 dan 9; titik-titik soal 7 dan 8 (huruf tebal); 6 sel tabel soal 9; kotak jawaban rumus berbingkai jelas di bawah tulisan "Tuliskan rumusnya di bawah ini:" (di dalam sel judul, ikut tercetak di PDF); sel baris x = 0 dan x = 1 di kolom itu berisi nilai tetap 0,3 dan 0,7 |
+| 3. Bagian A dan awal Bagian B | Soal 1 (hasil Serangan Penentu dan banyaknya), soal 2 (tabel 5 tahap: peluang menang, peluang kalah, centang Menang/Kalah; langkah 1: setelah selesai bermain, amati tabel rekap), soal 3 (cara menentukan peluang kalah), soal 4 (berapa kali undian Serangan Penentu terjadi; tombol bukan undian), soal 5 (apakah peluang tahap 3 masih 0,7), soal 5b (arti peluang 0,7 jika hasilnya tetap bisa kalah) | Kotak soal 1, 3, 4, 5, 5b (berlabel "Jawaban soal N" agar tidak tertukar); sel tabel soal 2 |
+| 4. Bagian B dan C | Soal 6 (pengaruh hasil tahap 1 pada tahap 2), Kotak Informasi 1 (percobaan Bernoulli dengan p yang ditetapkan untuk percobaan itu; tiap tahap punya p sendiri; jika diulang, p sama pada setiap ulangan; X = 1, X = 0, p, q), soal 7 (tabel tahap 3: P(X = 1) = ..., P(X = 0) = ...), soal 8 (P(X = 1) = ... dan P(X = 0) = ... dengan p dan q), soal 9 (tabel x, pˣ, q¹⁻ˣ, kolom terakhir; lalu pertanyaan cara mengoperasikan) | Kotak soal 6 dan 9; titik-titik soal 7 dan 8 (huruf tebal); 6 sel tabel soal 9; kotak jawaban rumus berbingkai jelas di bawah tulisan "Tuliskan rumusnya di bawah ini:" (di dalam sel judul, ikut tercetak di PDF); sel baris x = 0 dan x = 1 di kolom itu berisi nilai tetap 0,3 dan 0,7 |
 | 5. Bagian D | Kotak Informasi 2 (peubah acak, berdistribusi Bernoulli, fungsi peluang P(X = x) = pˣ × q¹⁻ˣ), soal 10 (apa itu percobaan Bernoulli; apa itu distribusi Bernoulli), Refleksi, "[ Kirim LKM ] [ Unduh LKM (PDF) ]", catatan "Setelah LKM dikirim, materi distribusi Bernoulli dapat dibuka di website sebagai rangkuman." | Kotak soal 10 bagian 1 dan 2, kotak refleksi; tulisan tombol di gambar bisa diketuk |
 
 ### 7.4 Cara mengisi
@@ -309,7 +309,7 @@ users/{uid}/lkpd/jawaban         isian, status, progres, permainanId, dikirim, d
 ```
 
 ID isian LKM: `nama`, `nim`, `kelas`, `s1`, `t1_p` sampai `t5_p`, `t1_q` sampai `t5_q`, `t1_hasil` sampai
-`t5_hasil`, `s3`, `s4`, `s5`, `s6`, `s7_1`, `s7_0`, `s8_1`, `s8_0`, `s9_p0`, `s9_q0`, `s9_rumus`,
+`t5_hasil`, `s3`, `s4`, `s5`, `s5b`, `s6`, `s7_1`, `s7_0`, `s8_1`, `s8_0`, `s9_p0`, `s9_q0`, `s9_rumus`,
 `s9_p1`, `s9_q1`, `s9`, `s10_1`, `s10_2`, `refleksi`.
 
 Aturan akses (`firestore.rules`, harus diterbitkan di Console):
@@ -445,3 +445,21 @@ js/  bernoulli.js  config.js  main.js  player.js  boss.js  mystic.js  arena.js
 
 Dokumen rinci: `docs/spesifikasi-login-dan-lkpd.md` (fitur), `docs/rancangan-firebase.md` (rancangan
 teknis), `docs/tutorial-firebase.md` (pemasangan Firebase), LKM revisi kelompok (PDF dari pemilik) untuk isi LKM.
+
+## 21. Revisi berdasarkan review artikel
+
+- **Sumber LKM:** proyek React dari kelompok disimpan di `docs/lkm-sumber/` (teks soal di
+  `src/data/lkpdContent.ts`). Gambar `assets/lkpd/hal-1.png` sampai `hal-5.png` dibuat ulang dari sumber ini
+  (dicetak ke PDF, 200 dpi). PDF: `docs/LKM-Distribusi-Bernoulli-versi-web.pdf` (tanpa jawaban) dan
+  `docs/LKM-Distribusi-Bernoulli-jawaban.pdf`.
+- **Kotak Informasi 1** dan harapan jawaban soal 10 (1): peluang sukses p ditetapkan untuk percobaan itu, tiap
+  tahap punya p sendiri, dan jika percobaan yang sama diulang, p sama pada setiap ulangan. Rangkuman materi
+  (`js/materi.js`) memakai definisi yang sama.
+- **Soal 4:** menanyakan banyak undian, dengan catatan bahwa tombol selama adegan bukan undian.
+- **Soal 5b** baru (arti peluang 0,7 jika tetap bisa kalah). Rubrik uraian menjadi 1, 3, 4, 5, 5b, 6, 9, 10(1),
+  10(2); skor maksimum 43 (sampai tahap 3) sampai 45 (sampai tahap 5).
+- **Serangan Penentu:** sebelum QTE pertama tampil "Tombol di adegan ini hanya animasi. Undian terjadi satu kali di
+  akhir." Urutan undian tidak berubah.
+- **Simulasi undian:** `npm run simulasi` (atau `npm run simulasi -- 10000`) memanggil `decisiveRoll(p)` N kali
+  per tahap, menampilkan banyak menang, proporsi, dan z = (proporsi − p)/√(p(1 − p)/n), dan menyimpan
+  `scripts/hasil-simulasi.csv`.

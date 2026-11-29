@@ -523,6 +523,9 @@ export class Adventure {
     ui.showDecisive(s.p, dying ? "Kamu sekarat! Gacha kabur: serang balik atau tumbang?" : "Arca Durgaraksa sekarat! Gacha serangan: menang atau tumbang?");
     await wait(2300);
     ui.resiSay(null);
+    // review artikel: tegaskan bahwa tombol QTE bukan undian (urutan undian tidak berubah)
+    ui.setPrompt("Tombol di adegan ini hanya animasi. Undian terjadi satu kali di akhir.", "warn");
+    await wait(2000);
 
     // QTE 1
     this.shot("overShoulder", 1800);

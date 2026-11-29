@@ -1,0 +1,495 @@
+@import "tailwindcss";
+
+:root {
+  --paper-bg: #FAF6EE;          /* Krem Perkamen Terang — latar utama kertas A4 */
+  --paper-card: #FFFDF9;        /* Putih Gading Bersih — latar dalam kotak jawaban */
+  --info-bg: #FDF8EC;           /* Krem Emas Halus — latar Kotak Informasi 1 & 2 */
+  --stone-dark: #1F1A14;        /* Batu Singgasana Gelap — latar header tabel/banner */
+  --stone-mid: #2B241B;         /* Batu Hangat — aksen sekunder */
+  --gold-main: #C99A2E;         /* Emas Kusam Kerajaan — garis bingkai & ornamen */
+  --gold-bright: #F6C453;       /* Emas Terang — teks/ikon di atas latar batu gelap */
+  --gold-dark: #8A6D36;         /* Perunggu Tua — subjudul & border kotak jawaban */
+  --resi-purple: #3A1F5C;       /* Ungu Resi Bayang — aksen khas Kotak Informasi */
+  --resi-light: #B99CFF;        /* Ungu Muda — aksen garis di atas latar gelap */
+  --text-main: #14110D;         /* Hitam Batu — warna teks soal utama (kontras tinggi) */
+  --text-muted: #5C4E38;        /* Cokelat Abu Tua — teks catatan/petunjuk miring */
+  --line-guide: #D8CEB8;        /* Krem Kecokelatan — garis bantu tulis putus-putus */
+  --table-stripe: #F3ECE0;      /* Krem Tabel Selang-seling */
+
+  --font-title: 'Cinzel', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #14110D;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 9.8pt;
+  line-height: 1.44;
+}
+
+.lkpd-document-wrapper {
+  background-color: #14110D;
+  padding: 1px 0 32px 0;
+  min-height: 100vh;
+}
+
+/* 1.1 Ukuran Kertas & Tampilan Layar/Cetak */
+.a4-page {
+  width: 210mm;
+  height: 297mm;
+  padding: 15mm 20mm 17mm 20mm;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  margin: 24px auto;
+  background-color: var(--paper-bg);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  color: var(--text-main);
+}
+
+.page-running-header {
+  position: absolute;
+  top: 10.5mm;
+  left: 20mm;
+  right: 20mm;
+  font-family: var(--font-body);
+  font-size: 7.5pt;
+  color: var(--text-muted);
+  z-index: 2;
+}
+
+.a4-content {
+  width: 170mm;
+  height: 263mm;
+  position: relative;
+  z-index: 2;
+  padding-top: 2mm;
+}
+
+/* Elemen 1: Bingkai Prasasti & Ornamen Siku Kerajaan */
+.prasasti-frame {
+  position: absolute;
+  inset: 9mm;
+  border: 1.5px solid #C99A2E;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.prasasti-frame-inner {
+  position: absolute;
+  inset: 3px;
+  border: 0.75px solid rgba(201, 154, 46, 0.45);
+  pointer-events: none;
+}
+
+.corner-flourish {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.corner-tl {
+  top: -2px;
+  left: -2px;
+}
+
+.corner-tr {
+  top: -2px;
+  right: -2px;
+  transform: rotate(90deg);
+}
+
+.corner-br {
+  bottom: -2px;
+  right: -2px;
+  transform: rotate(180deg);
+}
+
+.corner-bl {
+  bottom: -2px;
+  left: -2px;
+  transform: rotate(270deg);
+}
+
+/* Elemen 4: Lencana/Ikon "Resi Bayang" & "Arca Durgaraksa" */
+.pt-resi {
+  width: 30px;
+  height: 34px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #28143f 0%, #3a1f5c 100%);
+  border: 1.5px solid #C99A2E;
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.6);
+}
+
+.pt-resi-face {
+  width: 17px;
+  height: 17px;
+  background-color: #050408;
+  border-radius: 3px 3px 4px 4px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.pt-resi-eye {
+  width: 3.5px;
+  height: 2.5px;
+  background-color: #ffffff;
+  border-radius: 1px;
+  box-shadow: 0 0 3px #ffffff;
+}
+
+.pt-arca {
+  width: 26px;
+  height: 28px;
+  border-radius: 4px;
+  background-color: #5c6658;
+  border: 1.5px solid #C99A2E;
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.pt-arca-crown {
+  width: 100%;
+  height: 8px;
+  background-color: #a88f4a;
+  border-bottom: 1px solid #3B423A;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 2px;
+}
+
+.pt-arca-crown-gem {
+  width: 3.5px;
+  height: 4.5px;
+  background-color: #C99A2E;
+}
+
+.pt-arca-eyes {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.pt-arca-eye {
+  width: 4px;
+  height: 3px;
+  background-color: #ffb02e;
+  box-shadow: 0 0 3px #ffb02e;
+}
+
+.pt-arca-jaw {
+  width: 14px;
+  height: 4px;
+  background-color: #3B423A;
+  margin-top: 3px;
+  border-radius: 1px;
+}
+
+/* Elemen 5: Desain Kotak Jawaban Bergaris Putus-Putus (.answer-box) */
+.answer-box {
+  background-color: var(--paper-card);
+  border: 1.5px solid var(--gold-dark);
+  border-radius: 7px;
+  padding: 2mm 8mm 2mm 8mm;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.answer-box-filled {
+  padding: 2.2mm 4.5mm;
+  background-color: #FFFDF9;
+  border: 1.5px solid var(--gold-dark);
+  border-left: 4px solid var(--gold-main);
+}
+
+.answer-filled-badge {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 7.8pt;
+  color: var(--gold-dark);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.8mm;
+  display: block;
+}
+
+.answer-filled-text {
+  font-family: var(--font-body);
+  font-size: 9.2pt;
+  line-height: 1.4;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.write-lines-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  justify-content: space-evenly;
+}
+
+.write-line {
+  border-bottom: 1px dashed var(--line-guide);
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  max-height: 7.5mm;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 1px;
+}
+
+.write-line-sublabel {
+  font-weight: 700;
+  color: var(--gold-dark);
+  font-size: 8.5pt;
+  margin-right: 5px;
+  line-height: 1.2;
+  user-select: none;
+}
+
+/* Kotak Informasi 1 & 2 */
+.info-box-prasasti {
+  background-color: var(--info-bg);
+  border: 1.5px solid var(--gold-main);
+  outline: 1px solid rgba(201, 154, 46, 0.35);
+  outline-offset: 2px;
+  border-left: 5px solid var(--resi-purple);
+  border-radius: 6px;
+  padding: 3mm 4mm;
+  position: relative;
+}
+
+/* Elemen 6: Pembatas Berlian Emas (Royal Divider) & Footer Perisai */
+.royal-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 8px;
+  margin: 2mm 0;
+}
+
+.royal-divider::before,
+.royal-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--gold-main);
+}
+
+.royal-divider span {
+  color: var(--gold-dark);
+  font-size: 8.5pt;
+  line-height: 1;
+}
+
+.page-footer {
+  position: absolute;
+  bottom: 10.5mm;
+  left: 20mm;
+  right: 20mm;
+  text-align: center;
+  font-size: 8pt;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+}
+
+.footer-shield {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  padding: 0 8px;
+  background-color: var(--stone-dark);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-main);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 7.5pt;
+  border-radius: 4px;
+}
+
+/* Section Title & Ordered List */
+.swarna-section-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 11.5pt;
+  color: var(--gold-dark);
+  margin: 0 0 1.5mm 0;
+  letter-spacing: 0.02em;
+}
+
+.swarna-ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+  margin: 0;
+  padding-left: 5mm;
+}
+
+.swarna-ol li {
+  margin-bottom: 1mm;
+  padding-left: 0.8mm;
+}
+
+/* Tabel Standar Swarnadwipa */
+.lkpd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+  font-variant-numeric: tabular-nums;
+}
+
+.lkpd-table th {
+  background-color: var(--stone-dark);
+  color: var(--gold-bright);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 8.2pt;
+  border: 1px solid var(--gold-main);
+  padding: 3.5px 6px;
+  text-align: center;
+}
+
+.lkpd-table td {
+  border: 1px solid var(--gold-main);
+  padding: 3.5px 6px;
+  color: var(--text-main);
+}
+
+.download-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(20, 17, 13, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--gold-main);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.download-toolbar-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 11pt;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.download-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-swarna-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #F6C453 0%, #C99A2E 100%);
+  color: #14110D;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #FFFDF9;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 150ms ease, opacity 150ms ease;
+  white-space: nowrap;
+}
+
+.btn-swarna-download:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-swarna-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: #2B241B;
+  color: #F6C453;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 9.5pt;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #C99A2E;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+  white-space: nowrap;
+}
+
+.btn-swarna-print:hover {
+  background-color: #3B3226;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .lkpd-document-wrapper {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .a4-page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .a4-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
